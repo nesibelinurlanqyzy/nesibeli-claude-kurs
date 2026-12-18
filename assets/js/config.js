@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   payUrl: "https://nesibeli-kurs.claude-kurs.workers.dev/go",
 
   // Meta Pixel ID — Несібелінің бөлек пикселі (2026-11-19). Телефон курсының пикселін ҚОЙМА.
-  metaPixelId: "1467277518823870",
+  metaPixelId: "1442836634589299",
 
   // Видеолар (media/ ішінде). Әзірге бос → «Видео жақында» белгісі шығады.
   // Мысалы: w1: { src: "media/v1.mp4", poster: "media/v1.jpg" }
