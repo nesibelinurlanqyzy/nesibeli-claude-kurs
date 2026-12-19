@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   oldPrice: 10000,
 
   // «Курсқа қосылу» → /go → @nesibeli_cloud_bot (nesibeli-kurs worker)
-  payUrl: "https://nesibeli-kurs.claude-kurs.workers.dev/go",
+  payUrl: "https://t.me/nesibeli_cloud_bot?start=site",
 
   // Meta Pixel ID — Несібелінің бөлек пикселі (2026-11-19). Телефон курсының пикселін ҚОЙМА.
   metaPixelId: "1442836634589299",
