@@ -93,7 +93,7 @@
     ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"].forEach(function (k) {
       if (src.get(k)) q.set(k, src.get(k));
     });
-    var url = C.payUrl.indexOf("t.me/") > -1 ? C.payUrl : C.payUrl + "?" + q.toString();
+    var url = (C.payUrl.indexOf("t.me/") > -1 || C.payUrl.indexOf("wa.me/") > -1) ? C.payUrl : C.payUrl + "?" + q.toString();
     track("InitiateCheckout", PIX);
     // пиксель оқиғасы жетуі үшін сәл күтеміз
     setTimeout(function () { window.location.href = url; }, window.fbq ? 350 : 0);
