@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1' y='4' width='14' height='9' fill='%23FF5900'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23202020'/%3E%3Cpath d='M4 7h2v2H4zM10 7h2v2h-2z' fill='%23FFF5E9'/%3E%3Cpath d='M2 13h2v2H2zM6 13h1v2H6zM9 13h1v2H9zM12 13h2v2h-2zM11 1h1v3h-1z' fill='%23FF5900'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/geologica-kk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/phone1.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/style.css?v=13">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -98,24 +98,26 @@
 
 <!-- ============ 2. ЖАЙ ҒАНА ЧАТ ЕМЕС ============ -->
 <section class="chat" id="chat" data-cable>
-  <div class="chat__pin">
+  <div class="wrap">
     <h2>CLAUDE — ЖАЙ ҒАНА ЧАТ ЕМЕС</h2>
-    <div class="chat__vis" aria-hidden="true">
-      <div class="bub bub--me" data-v="0">Бүгін не пісірсем екен?</div>
-      <div class="bub bub--ai" data-v="0"><i></i><i></i><i></i></div>
-      <img data-v="1" src="assets/img/clap.webp" width="360" height="360" loading="lazy" alt="">
-      <img data-v="2" src="assets/img/vox.webp" width="640" height="614" loading="lazy" alt="">
-      <img data-v="3" src="assets/img/can.webp" width="360" height="360" loading="lazy" alt="">
-      <img data-v="4" src="assets/img/code.webp" width="360" height="360" loading="lazy" alt="">
-      <img data-v="5" src="assets/img/play.webp" width="360" height="360" loading="lazy" alt="">
-      <img data-v="5" src="assets/img/star.webp" width="360" height="360" loading="lazy" alt="">
-      <img data-v="5" src="assets/img/wave.webp" width="360" height="360" loading="lazy" alt="">
+    <div class="talk">
+      <div class="bubs" aria-hidden="true">
+        <div class="bub bub--me">Бүгін не пісірсем екен?</div>
+        <div class="bub bub--ai"><i></i><i></i><i></i></div>
+      </div>
+      <p class="st">Оған сұрақ қойып қана жүрсің бе?</p>
     </div>
-    <div class="chat__txt">
-      <p class="st" data-s="0">Оған сұрақ қойып қана жүрсің бе?</p>
-      <p class="st st--list" data-s="1">Ал онымен <span>видеоларды монтаждауға,</span> <span>кейіпкерлерді қозғалысқа келтіруге,</span> <span>жарнамалық роликтер мен</span> <span>сайттар жасауға</span> болатынын білдің бе?</p>
-      <p class="st" data-s="2">Мүмкіндіктерін жай зерттемей, қолдануды үйрен.</p>
+    <div class="can">
+      <p class="st">Ал онымен</p>
+      <ul>
+        <li><img src="assets/img/clap.webp" width="420" height="420" loading="lazy" alt=""><span>видеоларды монтаждауға,</span></li>
+        <li><img src="assets/img/vox.webp" width="640" height="614" loading="lazy" alt=""><span>кейіпкерлерді қозғалысқа келтіруге,</span></li>
+        <li><img src="assets/img/can.webp" width="420" height="420" loading="lazy" alt=""><span>жарнамалық роликтер мен</span></li>
+        <li><img src="assets/img/code.webp" width="420" height="420" loading="lazy" alt=""><span>сайттар жасауға</span></li>
+      </ul>
+      <p class="st">болатынын білдің бе?</p>
     </div>
+    <p class="st st--end">Мүмкіндіктерін жай зерттемей, қолдануды үйрен.</p>
   </div>
 </section>
 
@@ -398,7 +400,7 @@
 <script src="assets/js/config.js?v=12"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/main.js?v=11" defer></script>
+<script src="assets/js/main.js?v=12" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1442836634589299&ev=PageView&noscript=1"></noscript>
 </body>
 </html>

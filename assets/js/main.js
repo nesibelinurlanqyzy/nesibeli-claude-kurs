@@ -426,17 +426,13 @@
       ph1.style.translate = (mx * 14).toFixed(1) + "px " + (my * 10 + scrollY * .03).toFixed(1) + "px";
     });
 
-    // 2. чат → мүмкіндіктер
-    var ch = $("#chat"), vis = $(".chat__vis"), V = function (n) { return $$('[data-v="' + n + '"]', vis); }, sts = $$(".st", ch), sp = $$(".st--list span", ch);
-    G.set(sts.slice(1), { autoAlpha: 0, y: 60 }); [1, 2, 3, 4].forEach(function (n) { G.set(V(n), { scale: 0, rotate: -60 }); });
-    G.set(V(5), { scale: 0 });
-    var tl = G.timeline({ defaults: { ease: "power2.out", duration: .5 }, scrollTrigger: { trigger: ch, start: "top top", end: "bottom bottom", scrub: .4 }, onUpdate: function () { var t = tl.time(); sp.forEach(function (s, i) { var a = 1.6 + i; s.classList.toggle("is", t >= a); s.classList.toggle("now", t >= a && t < a + 1); }); } });
-    tl.to(V(0)[0], { x: 260, y: -160, rotate: 40, autoAlpha: 0, ease: "power2.in" }, .9).to(V(0)[1], { x: -200, y: 160, rotate: -40, autoAlpha: 0, ease: "power2.in" }, .95)
-      .to(sts[0], { autoAlpha: 0, y: -60 }, .9).to(sts[1], { autoAlpha: 1, y: 0 }, 1.25);
-    [1, 2, 3, 4].forEach(function (n) { tl.to(V(n), { scale: 1, rotate: 0, ease: "back.out(1.600)" }, .55 + n).to(V(n), { scale: 0, rotate: 60, ease: "power2.in", duration: .4 }, 1.2 + n + (n === 4 ? .4 : 0)); });
-    tl.to(sts[1], { autoAlpha: 0, y: -60 }, 6).to(sts[2], { autoAlpha: 1, y: 0 }, 6.35);
-    V(5).forEach(function (e, i) { tl.to(e, { scale: 1, xPercent: [0, -48, 48][i], yPercent: [-14, 26, 30][i], rotate: [0, -14, 12][i], ease: "back.out(1.600)" }, 6.35 + i * .12); });
-    tl.to({}, { duration: .7 });
+    // 2. чат → мүмкіндіктер: бөлім қалыпты жылжиды, бөлшектер көрінген сайын ашылады
+    G.from(".bub", { scale: 0, duration: .55, stagger: .35, ease: "back.out(1.700)", scrollTrigger: { trigger: ".bubs", start: "top 80%" } });
+    $$(".can li").forEach(function (l, i) {
+      var d = i % 2 ? 1 : -1, st = { trigger: l, start: "top 88%" };
+      G.from($("img", l), { scale: .2, rotation: d * 70, duration: .8, ease: "back.out(1.600)", scrollTrigger: st });
+      G.from($("span", l), { x: -d * 50, opacity: 0, duration: .5, ease: "power3.out", scrollTrigger: st });
+    });
 
     G.fromTo(".d3__big", { xPercent: 9 }, { xPercent: -9, ease: "none", scrollTrigger: { trigger: ".d3", start: "top bottom", end: "bottom top", scrub: true } });
     G.from(".rig__view", { rotateX: 32, scale: .88, transformPerspective: 900, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: ".rig", start: "top 95%", end: "top 45%", scrub: true } });

@@ -135,29 +135,21 @@ section{position:relative}
 .gap--hero{min-height:170px;padding-top:36px}
 
 /* ===== 2. chat ===== */
-.chat{background:var(--wh)}
-.chat__pin{padding:64px var(--gut) 40px;max-width:1180px;margin:0 auto;position:relative;z-index:1}
-.chat__vis{position:relative}
-.st{font-weight:750;font-size:clamp(26px,7.200vw,40px);line-height:1.14;letter-spacing:-.025em}
-.st+.st{margin-top:28px}
-.js.mo .chat{height:430vh}
-.js.mo .chat__pin{position:sticky;top:0;height:100vh;height:100svh;padding-bottom:calc(var(--bar) + 22px);display:flex;flex-direction:column;overflow:clip}
-.js.mo .chat__vis{flex:1;min-height:0;margin:8px 0}
-.js.mo .chat__vis>*{position:absolute}
-.js:not(.mo) .chat__vis{display:none}
+.chat{background:var(--wh);padding:72px 0 64px;overflow:clip}
+.st{font-weight:800;font-size:clamp(27px,7.600vw,34px);line-height:1.12;letter-spacing:-.028em;text-wrap:balance}
+.bubs{display:flex;flex-direction:column;gap:12px;margin:26px 0 24px}
 .bub{font-size:18px;padding:16px 20px;border-radius:24px;font-weight:550}
-.bub--me{right:0;top:18%;background:var(--bk);color:#fff;border-bottom-right-radius:6px}
-.bub--ai{left:0;top:50%;background:var(--cr);border-bottom-left-radius:6px;display:flex;gap:7px;padding:22px 24px}
+.bub--me{align-self:flex-end;background:var(--bk);color:#fff;border-bottom-right-radius:6px;transform-origin:100% 100%}
+.bub--ai{align-self:flex-start;background:var(--cr);border-bottom-left-radius:6px;display:flex;gap:7px;padding:22px 24px;transform-origin:0 100%}
 .bub--ai i{width:10px;height:10px;border-radius:50%;background:var(--or);animation:dot 1s infinite alternate}.bub--ai i:nth-child(2){animation-delay:.2s}.bub--ai i:nth-child(3){animation-delay:.4s}
 @keyframes dot{to{transform:translateY(-8px)}}
-.chat__vis img{height:min(112%,390px);width:auto;max-width:none;left:50%;top:50%;translate:-50% -50%}
-.chat__vis img[data-v="5"]{height:min(70%,250px)}
-.js.mo .chat__txt{display:grid;align-items:end;min-height:min(37svh,270px)}
-.js.mo .st--list{font-size:clamp(21px,6vw,26px);line-height:1.18}
-.js.mo .st{grid-area:1/1;margin:0}
-.st--list span{display:block;color:var(--bk)}
-.js.mo .st--list span{opacity:.16;transition:opacity .3s,color .3s}
-.js.mo .st--list span.is{opacity:1}.js.mo .st--list span.now{color:var(--or)}
+.can{margin-top:56px}
+.can ul{margin:6px 0 10px}
+.can li{display:flex;align-items:center;gap:6px;font-weight:850;font-size:clamp(22px,6.200vw,27px);line-height:1.1;letter-spacing:-.028em;color:var(--or)}
+.can li:nth-child(even){flex-direction:row-reverse;justify-content:space-between}
+.can li img{width:42%;max-width:180px;flex:none}
+.can li span{flex:0 1 auto;text-wrap:balance}
+.st--end{margin-top:56px}
 
 /* ===== 3. бағыттар ===== */
 .world{padding-top:72px}
@@ -418,12 +410,6 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
   #phone1{margin-left:-262px}
   .gap--hero{padding-top:70px;min-height:240px}
   .gap{min-height:150px}
-  .chat__pin{padding-top:80px}
-  .st{font-size:46px}.js.mo .st--list{font-size:clamp(30px,2.700vw,38px)}.js.mo .chat__pin h2{font-size:clamp(44px,4.400vw,64px)}
-  .js.mo .chat__pin{display:grid;grid-template:auto 1fr/1fr 1fr;column-gap:40px;align-items:center}
-  .js.mo .chat__pin h2{grid-column:1/-1}
-  .js.mo .chat__vis{height:100%;order:2}.js.mo .chat__txt{align-items:center}
-  .chat__vis img{height:min(80%,460px)}
   .d2{min-height:760px}.d2__in{padding-top:70px}.d2__in p{max-width:20em}
   .d2__in p,.d3__t p,.cut__t p,.web__t p,.ads__t p{font-size:22px;margin-top:18px}
   .d3{padding-top:70px}.d3__in{display:grid;grid-template-columns:1.200fr 1fr;align-items:center;gap:40px}
@@ -458,7 +444,6 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
   .spot[data-k="0"] .spot__w span:nth-child(1){opacity:1}
 }
 
-.js:not(.mo) .chat__txt{margin-top:28px}
 
 /* ===== Қызғылт сары фондағы мәтін — әрқашан ақ ===== */
 .btn,.ed__bar b,.c-o,.c-l,.timer b,.sheet__q button,.tl-sk span:nth-child(3){color:#fff}
@@ -482,3 +467,19 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
 .spot{background:#FF6D12}
 .spot[data-k="0"] .spot__w,.spot[data-k="2"] .spot__w{color:#fff}
 .spot[data-k="0"] .vf,.spot[data-k="2"] .vf{--c:#fff}
+
+@media(min-width:900px){
+  .chat{padding:120px 0}
+  .st{font-size:52px}
+  .talk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:40px}.bubs{order:2;margin:0}.bub{font-size:21px}
+  .can{margin-top:90px}.can ul{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:20px 0 26px}
+  .can li,.can li:nth-child(even){flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:26px}.can li img{width:100%;max-width:240px}
+  .st--end{margin-top:90px;font-size:64px;font-weight:900;line-height:1}
+}
+
+/* төменгі төлем батырмасы жыпылықтап тұрады */
+.bar .btn{animation:blink 1.300s ease-in-out infinite}
+@keyframes blink{
+  0%,100%{background:#FF5900;transform:none;box-shadow:inset 0 3px 0 #ff9a5c,inset 0 -5px 0 #d94600,0 0 0 0 rgba(255,89,0,.55)}
+  50%{background:#FF7A26;transform:scale(1.035);box-shadow:inset 0 3px 0 #ffc79d,inset 0 -5px 0 #e85a0a,0 0 0 7px rgba(255,89,0,.2),0 0 26px 4px rgba(255,89,0,.6)}
+}
