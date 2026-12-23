@@ -320,12 +320,12 @@
     W.forEach(function (w, i) {
       var c = make("div", "card"), b = make("button", "card__i"), v = make("span", "card__v"); b.type = "button";
       v.style.setProperty("--c", w.bg); v.style.setProperty("--d", w.dot);
-      if (w.src) { var m = make("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none"; if (w.poster) m.poster = w.poster; m.dataset.src = w.src; v.appendChild(m); }
+      if (w.src) { var m = make("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none"; if (w.poster) m.dataset.poster = w.poster; m.dataset.src = w.src; v.appendChild(m); }
       else { var o = make("span", "cov"), im = make("img"); im.src = "assets/img/" + w.cover + ".webp"; im.alt = ""; im.loading = "lazy"; o.appendChild(im); v.appendChild(o); v.appendChild(make("span", "card__s", "Видео жақында")); }
       b.appendChild(v); b.appendChild(make("b", "", w.title)); b.setAttribute("aria-label", w.title + (w.src ? ": видеоны ашу" : ": видео жақында"));
       b.addEventListener("click", function () { open(i); }); c.appendChild(b); rail.appendChild(c);
       var p = make("div", "view__p");
-      if (w.src) { var f = make("video"); f.controls = true; f.playsInline = true; f.preload = "none"; if (w.poster) f.poster = w.poster; f.dataset.src = w.src; p.appendChild(f); }
+      if (w.src) { var f = make("video"); f.controls = true; f.playsInline = true; f.preload = "none"; if (w.poster) f.dataset.poster = w.poster; f.dataset.src = w.src; p.appendChild(f); }
       else { var e = make("div", "view__e"), g = make("img"); g.src = "assets/img/" + w.cover + ".webp"; g.alt = ""; g.loading = "lazy"; e.appendChild(g); e.appendChild(make("b", "", w.title)); e.appendChild(make("p", "", "Бұл видео жақында қосылады.")); p.appendChild(e); }
       vr.appendChild(p);
     });
@@ -338,6 +338,8 @@
       play();
     }
     function play() { cards.forEach(function (c, i) { var m = $("video", c); if (!m) return; if (i === idx && vis && !view.open) { if (!m.src) m.src = m.dataset.src; m.play().catch(function () {}); } else m.pause(); }); }
+    // обложкалар да карусельге жақындағанда ғана жүктеледі
+    new IntersectionObserver(function (e, io) { if (!e[0].isIntersecting) return; io.disconnect(); $$("video[data-poster]", rail).concat($$("video[data-poster]", vr)).forEach(function (m) { m.poster = m.dataset.poster; }); }, { rootMargin: "1500px" }).observe(rail);
     var vis = false; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; play(); }, { rootMargin: "100px" }).observe(rail);
     rail.addEventListener("scroll", function () { if (!rq) rq = requestAnimationFrame(paint); }, { passive: true });
     function to(i, b) { rail.scrollTo({ left: clamp(i, 0, cards.length - 1) * cw(), behavior: b || (still ? "auto" : "smooth") }); }
