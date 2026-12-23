@@ -26,6 +26,8 @@ window.SITE_CONFIG = {
     { title: "Карта анимациясы",       src: "media/w3-karta.mp4", poster: "media/w3-karta.jpg", cover: "key",   bg: "#202020", dot: "#FF5900" },
     { title: "Иллюстрациялық анимация",src: "media/w4-illyustr.mp4", poster: "media/w4-illyustr.jpg", cover: "star",  bg: "#FFFFFF", dot: "#FF5900" },
     { title: "Трендтегі видеолар",     src: "", poster: "", cover: "play",  bg: "#FF8C31", dot: "#FFF5E9" },
-    { title: "Дайын анимациялар",      src: "media/w6-animaciya.mp4", poster: "media/w6-animaciya.jpg", cover: "vox",   bg: "#FFF5E9", dot: "#202020" }
+    { title: "Дайын анимациялар",      src: "media/w6-animaciya.mp4", poster: "media/w6-animaciya.jpg", cover: "vox",   bg: "#FFF5E9", dot: "#202020" },
+    { title: "Анимациялық мультфильм", src: "media/w7-multfilm.mp4", poster: "media/w7-multfilm.jpg", cover: "vox", bg: "#FF8C31", dot: "#FFF5E9" },
+    { title: "Код арқылы видео", src: "media/w8-kod.mp4", poster: "media/w8-kod.jpg", cover: "code", bg: "#202020", dot: "#FF5900" }
   ]
 };
