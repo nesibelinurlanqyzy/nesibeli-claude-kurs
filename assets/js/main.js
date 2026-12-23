@@ -57,14 +57,13 @@
 
   /* ---- Бонус таймері: әр келушіге бір рет жүреді ---- */
   (function () {
-    var min = +C.timerMinutes || 0, T = $$("[data-timer]"), old = $("#bar s"), KEY = "ck_bonus_start", start = Date.now(), iv;
+    var min = +C.timerMinutes || 0, T = $$("[data-timer]"), KEY = "ck_bonus_start", start = Date.now(), iv;
     if (!min) return;
     try { var v = +localStorage.getItem(KEY); if (v && v <= start) start = v; else localStorage.setItem(KEY, start); } catch (e) {}
     function tick() {
       var left = Math.max(0, Math.ceil((start + min * 6e4 - Date.now()) / 1000)), on = left > 0;
       window.__bonusLive = on;
       T.forEach(function (t) { t.hidden = false; $("b", t).textContent = ("0" + (left / 60 | 0)).slice(-2) + ":" + ("0" + left % 60).slice(-2); });
-      old.hidden = on;
       if (!on) { clearInterval(iv); T.forEach(function (t) { if (t.classList.contains("timer")) { t.classList.add("is-done"); $("span", t).textContent = "Бонус уақыты аяқталды"; } else t.hidden = true; }); }
     }
     iv = setInterval(tick, 1000); tick();

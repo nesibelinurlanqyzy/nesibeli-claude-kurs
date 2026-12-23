@@ -3,7 +3,7 @@
 :root{
   --or:#FF5900;--lo:#FF8C31;--cr:#FFF5E9;--wh:#FFFFFF;--bk:#202020;
   --soft:#5b4a3e;
-  --gut:24px;--bar:76px;
+  --gut:24px;--bar:108px;
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.7,.5,1);
   color-scheme:light;
 }
@@ -364,7 +364,7 @@ section p{max-width:36em}
 
 /* төменгі панель */
 .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -12px rgba(120,50,10,.3);border-radius:22px 22px 0 0}
-.bar p{line-height:1.05;white-space:nowrap}.bar s{display:block;font-size:14px;color:var(--soft)}.bar .bar__p{display:block;font-weight:900;font-size:25px;letter-spacing:-.035em}
+.bar p{line-height:1.05;white-space:nowrap}.bar s{color:var(--soft)}.bar .bar__p{display:block;font-weight:900;font-size:25px;letter-spacing:-.035em}
 .bar .btn{min-height:56px;font-size:16.500px;padding:12px 18px;flex:0 1 240px}
 
 /* сұрақ-жауап */
@@ -484,3 +484,13 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
   50%{background:#FF7A26;transform:scale(1.035);box-shadow:inset 0 3px 0 #ffc79d,inset 0 -5px 0 #e85a0a,0 0 0 7px rgba(255,89,0,.2),0 0 26px 4px rgba(255,89,0,.6)}
 }
 @media(max-width:350px){.can li{font-size:19.5px}}
+
+.cost__old s{white-space:nowrap}
+.bar{flex-wrap:wrap;gap:7px 14px}
+.bar__c span{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.bar .bar__t{flex:1 0 100%;max-width:none;text-align:center;font-size:15px;font-weight:700;line-height:1.2}
+.bar .bar__t b{display:inline-block;background:var(--bk);color:#fff;border-radius:8px;padding:3px 9px;margin-left:4px;font-weight:850;font-size:16px;min-width:62px}
+.final__old{margin-top:22px;font-weight:800;font-size:21px;color:#fff}
+.final__old s{white-space:nowrap;text-decoration-thickness:3px}
+.bar .btn{flex:1 1 140px;padding-left:10px;padding-right:10px}
+@media(max-width:350px){.bar .btn{font-size:15px}}
