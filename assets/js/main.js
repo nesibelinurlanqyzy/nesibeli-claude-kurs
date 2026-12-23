@@ -34,7 +34,7 @@
     var u = C.payUrl || "";
     if (!u || u.indexOf("t.me/") > -1 || u.indexOf("wa.me/") > -1) return u;
     // сервер арқылы өтетін сілтеме болса — жарнама белгілерін қосып жібереміз
-    var q = new URLSearchParams(); q.set("tariff", "standard");
+    var q = new URLSearchParams(); q.set("tariff", "standard"); if (window.__bonusLive) q.set("bonus", "1");
     var ck = document.cookie.match(/(?:^|; )_fbp=([^;]*)/); if (ck) q.set("fbp", ck[1]);
     var src = new URLSearchParams(location.search);
     ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"].forEach(function (k) { if (src.get(k)) q.set(k, src.get(k)); });
@@ -54,6 +54,21 @@
       }
     });
   });
+
+  /* ---- Бонус таймері: әр келушіге бір рет жүреді ---- */
+  (function () {
+    var min = +C.timerMinutes || 0, T = $$("[data-timer]"), old = $("#bar s"), KEY = "ck_bonus_start", start = Date.now(), iv;
+    if (!min) return;
+    try { var v = +localStorage.getItem(KEY); if (v && v <= start) start = v; else localStorage.setItem(KEY, start); } catch (e) {}
+    function tick() {
+      var left = Math.max(0, Math.ceil((start + min * 6e4 - Date.now()) / 1000)), on = left > 0;
+      window.__bonusLive = on;
+      T.forEach(function (t) { t.hidden = false; $("b", t).textContent = ("0" + (left / 60 | 0)).slice(-2) + ":" + ("0" + left % 60).slice(-2); });
+      old.hidden = on;
+      if (!on) { clearInterval(iv); T.forEach(function (t) { if (t.classList.contains("timer")) { t.classList.add("is-done"); $("span", t).textContent = "Бонус уақыты аяқталды"; } else t.hidden = true; }); }
+    }
+    iv = setInterval(tick, 1000); tick();
+  })();
 
   /* =====================================================
      ПИКСЕЛЬДІ АГЕНТ (24×18 тор)

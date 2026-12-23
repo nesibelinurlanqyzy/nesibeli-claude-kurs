@@ -323,6 +323,10 @@ section p{max-width:36em}
 .js.mo .cost__old s::after{transform:scaleX(0);transform-origin:0 0;transition:transform .5s .3s var(--ease)}
 .js.mo .price.seen .cost__old s::after{transform:none}
 .cost__now{font-weight:900;font-size:min(23.500vw,150px);letter-spacing:-.07em;line-height:1;white-space:nowrap;margin-left:-.04em;color:var(--or)}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:14px;width:fit-content;margin-top:16px;background:var(--bk);color:#fff;border-radius:18px;padding:9px 10px 9px 18px;font-weight:650;font-size:17px}
+.timer b{background:var(--lo);color:var(--bk);border-radius:12px;padding:5px 13px;font-weight:900;font-size:25px;letter-spacing:-.02em;font-feature-settings:"tnum";min-width:98px;text-align:center}
+.timer.is-done{padding-right:18px}.timer.is-done b{display:none}
+.bar__t{display:block;font-size:14px;font-weight:600}.bar__t b{font-weight:850;font-feature-settings:"tnum"}
 .buy{margin-top:8px}
 .buy .btn{width:100%}
 .price .btn{animation:none}
@@ -368,7 +372,7 @@ section p{max-width:36em}
 
 /* төменгі панель */
 .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -12px rgba(120,50,10,.3);border-radius:22px 22px 0 0}
-.bar p{line-height:1.05;white-space:nowrap}.bar s{display:block;font-size:14px;color:var(--soft)}.bar b{font-weight:900;font-size:25px;letter-spacing:-.035em}
+.bar p{line-height:1.05;white-space:nowrap}.bar s{display:block;font-size:14px;color:var(--soft)}.bar .bar__p{display:block;font-weight:900;font-size:25px;letter-spacing:-.035em}
 .bar .btn{min-height:56px;font-size:16.500px;padding:12px 18px;flex:0 1 240px}
 
 /* сұрақ-жауап */
@@ -455,3 +459,26 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
 }
 
 .js:not(.mo) .chat__txt{margin-top:28px}
+
+/* ===== Қызғылт сары фондағы мәтін — әрқашан ақ ===== */
+.btn,.ed__bar b,.c-o,.c-l,.timer b,.sheet__q button,.tl-sk span:nth-child(3){color:#fff}
+.btn{background:#FF5900;font-weight:900}
+.btn--k{background:var(--bk)}
+.final.is-lit .btn{color:var(--bk)}
+.d2,.who{background:var(--or);color:#fff}
+.d2 .d2__in p,.web__t p,.who .lead,.final .lead{font-weight:650}
+.web__t,.web .tiny,.prog h2,.final,.final .lead{color:#fff}
+.web .tiny{font-weight:600}
+.foot a{color:var(--bk)}
+.c-l{background:#FF7417}
+.timer b,.sheet__q button{background:var(--or)}
+.sheet__q button{font-weight:700}
+.sheet__q button:hover{background:#E94E00}
+.q.is{background:var(--or);color:#fff}
+.q.is p{font-weight:600}
+.q.is button::before,.q.is button::after{background:#fff}
+.incl svg{color:#fff}
+.tracks button::before{background:#FFD2A3}
+.spot{background:#FF6D12}
+.spot[data-k="0"] .spot__w,.spot[data-k="2"] .spot__w{color:#fff}
+.spot[data-k="0"] .vf,.spot[data-k="2"] .vf{--c:#fff}

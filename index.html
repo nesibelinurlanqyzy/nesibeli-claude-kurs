@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1' y='4' width='14' height='9' fill='%23FF5900'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23202020'/%3E%3Cpath d='M4 7h2v2H4zM10 7h2v2h-2z' fill='%23FFF5E9'/%3E%3Cpath d='M2 13h2v2H2zM6 13h1v2H6zM9 13h1v2H9zM12 13h2v2h-2zM11 1h1v3h-1z' fill='%23FF5900'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/geologica-kk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/phone1.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
     <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMax slice">
       <g id="d2ghost" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8" opacity=".7"></g>
       <circle id="d2sun" r="46" fill="#FFF5E9"/>
-      <path id="d2h1" fill="#FF7A1F"/><path id="d2h2" fill="#FF5900"/>
+      <path id="d2h1" fill="#FF8C31"/><path id="d2h2" fill="#FF6D12"/>
       <g id="d2yurt"><path d="M-96 0v-52q96-104 192 0V0z" fill="#fff"/><path d="M-96-46H96v14H-96z" fill="#202020"/><path d="M-80-39l10-6 10 6-10 6zM-40-39l10-6 10 6-10 6zM0-39l10-6 10 6-10 6zM40-39l10-6 10 6-10 6z" fill="#FF8C31"/><path d="M-20 0v-32h40V0z" fill="#FF5900"/><path d="M-16-98h32v-8h-32z" fill="#202020"/></g>
       <g id="d2smoke" fill="#fff"><circle r="9"/><circle r="13"/><circle r="17"/></g>
       <g id="d2birds" fill="none" stroke="#202020" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path/><path/><path/></g>
@@ -287,19 +287,19 @@
 </section>
 
 <!-- ============ 7. КІМДЕРГЕ ============ -->
-<section class="who" id="who" data-cable>
+<section class="who" id="who" data-cable="light">
   <div class="wrap">
     <h2>БАСТАУ ҮШІН МАМАН БОЛУДЫҢ ҚАЖЕТІ ЖОҚ</h2>
     <p class="lead">Курс кімдерге арналған:</p>
     <ul class="pile" id="pile">
-      <li style="--r:-4deg;--b:#202020;--t:#fff">Блогерлерге</li>
+      <li style="--r:-4deg;--b:#fff">Блогерлерге</li>
       <li style="--r:3deg;--b:#FFF5E9">SMM мамандарына</li>
       <li style="--r:-2deg;--b:#fff">Кәсіпкерлерге</li>
-      <li style="--r:5deg;--b:#FF5900">Контентмейкерлерге</li>
+      <li style="--r:5deg;--b:#202020;--t:#fff">Контентмейкерлерге</li>
       <li style="--r:-3deg;--b:#FFF5E9">Декреттегі аналарға</li>
-      <li style="--r:4deg;--b:#202020;--t:#fff">Студенттерге</li>
+      <li style="--r:4deg;--b:#fff">Студенттерге</li>
       <li style="--r:-2deg;--b:#fff">Қосымша табыс көзін іздейтіндерге</li>
-      <li style="--r:2deg;--b:#FF5900">ЖИ-ды нөлден үйренгісі келетіндерге</li>
+      <li style="--r:2deg;--b:#202020;--t:#fff">ЖИ-ды нөлден үйренгісі келетіндерге</li>
     </ul>
   </div>
   <div class="gap"><i class="wp" data-x="L"></i><i class="wp" data-x="R"></i></div>
@@ -315,6 +315,7 @@
         <p class="cost__old"><span class="sr">Бұрынғы баға:</span><s>10 000 ₸</s></p>
         <p class="cost__now"><span class="sr">Қазіргі баға:</span>3 990 ₸</p>
       </div>
+      <p class="timer" data-timer role="timer" hidden><span>Бонусқа үлгер:</span><b>05:00</b></p>
       <div class="buy">
         <div class="dock" data-pose="point"><i class="dock__a"></i></div>
         <a class="btn btn--xl js-buy" id="buyMain" data-from="price" href="https://wa.me/77067346484">КУРСҚА ҚОСЫЛУ</a>
@@ -376,7 +377,7 @@
 <button class="agent" id="agent" type="button" aria-label="Курс туралы сұрақ қою"><canvas width="192" height="144"></canvas></button>
 
 <div class="bar" id="bar">
-  <p><s>10 000 ₸</s><b>3 990 ₸</b></p>
+  <p><s>10 000 ₸</s><span class="bar__t" data-timer hidden><span>Бонус:</span> <b>05:00</b></span><b class="bar__p">3 990 ₸</b></p>
   <a class="btn js-buy" data-from="bar" href="https://wa.me/77067346484">КУРСҚА ҚОСЫЛУ</a>
 </div>
 
@@ -394,10 +395,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/js/config.js?v=10"></script>
+<script src="assets/js/config.js?v=11"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/main.js?v=10" defer></script>
+<script src="assets/js/main.js?v=11" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1442836634589299&ev=PageView&noscript=1"></noscript>
 </body>
 </html>
