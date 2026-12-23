@@ -1,11 +1,13 @@
-// Курс боты (Cloudflare Worker).
+// Курс боты (Cloudflare Worker): сәлемдесу → баға → Kaspi → чек → растау → жабық канал. Гайд каналдың ішінде, төлегендерге бонус.
 // Баптаулар (Settings → Variables and Secrets):
 //   BOT_TOKEN   — @BotFather берген токен (Secret етіп қосыңыз!)
 //   ADMIN_ID    — сіздің Telegram ID (ботқа /myid деп жазсаңыз, айтады)
-//   KASPI_PHONE — Kaspi нөмірі, мысалы +7 700 000 00 00
-//   KASPI_NAME  — аударымда шығатын аты, мысалы Несібелі М.
-//   COURSE_LINK — төлем расталған соң берілетін курс сілтемесі
+//   KASPI_PHONE — Kaspi нөмірі
+//   KASPI_NAME  — аударымда шығатын аты
+//   CHANNEL_ID  — жабық каналдың ID-і (-100...). Ботты каналға админ қылсаңыз, өзі жазып жібереді
 //   PRICE       — (міндетті емес) баға, әдепкісі «3 990 ₸»
+
+const PAY_BTN = { text: "💳 Курсқа қосылу", callback_data: "pay" };
 
 export default {
   async fetch(req, env) {
@@ -18,7 +20,7 @@ export default {
       const r = await tg(env, "setWebhook", {
         url: url.origin + "/hook",
         secret_token: secret,
-        allowed_updates: ["message", "callback_query"],
+        allowed_updates: ["message", "callback_query", "my_chat_member"],
         drop_pending_updates: true,
       });
       return new Response(r.ok ? "✅ Бот қосылды!" : "Қате: " + JSON.stringify(r), {
@@ -43,20 +45,36 @@ async function handle(u, env) {
 
   if (u.callback_query) {
     const q = u.callback_query;
+    if (q.data === "pay") {
+      await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+      return sendPay(env, q.from.id, price);
+    }
     if (String(q.from.id) !== admin) {
       return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: "Рұқсат жоқ" });
     }
     const [act, chatId] = String(q.data || "").split(":");
+    let sent = { ok: true };
     if (act === "ok") {
-      await tg(env, "sendMessage", {
+      // Әр клиентке бір-ақ адам кіретін жеке сілтеме
+      const inv = env.CHANNEL_ID
+        ? await tg(env, "createChatInviteLink", { chat_id: env.CHANNEL_ID.trim(), member_limit: 1, name: "ID " + chatId })
+        : { ok: false, description: "CHANNEL_ID қосылмаған" };
+      if (!inv.ok) {
+        return tg(env, "answerCallbackQuery", { callback_query_id: q.id, show_alert: true, text: "Каналға сілтеме ашылмады: " + String(inv.description || "белгісіз қате").slice(0, 120) });
+      }
+      sent = await tg(env, "sendMessage", {
         chat_id: chatId,
-        text: "✅ Төлеміңіз расталды! Курсқа қош келдіңіз 🎉\n\nКурс сілтемесі:\n" + (env.COURSE_LINK || "(сілтеме әлі қосылмаған)"),
+        text: "✅ Төлеміңіз расталды! Курсқа қош келдіңіз 🎉\n\nТөмендегі батырманы басып, жабық каналға кіріңіз. Сілтеме тек сізге арналған, бір рет қана жұмыс істейді.\n\n🎁 Бонус: AI MONEY GUIDE гайды каналдың ішінде тұр, сізге тегін.",
+        reply_markup: { inline_keyboard: [[{ text: "🚀 Каналға кіру", url: inv.result.invite_link }]] },
       });
     } else if (act === "no") {
-      await tg(env, "sendMessage", {
+      sent = await tg(env, "sendMessage", {
         chat_id: chatId,
         text: "❗️ Төлеміңіз табылмады. Чекті қайта тексеріп, осында қайта жіберіңіз немесе сұрағыңызды жазыңыз.",
       });
+    }
+    if (!sent.ok) {
+      return tg(env, "answerCallbackQuery", { callback_query_id: q.id, show_alert: true, text: "Хабар клиентке жетпеді: " + String(sent.description || "белгісіз қате").slice(0, 120) });
     }
     const mark = act === "ok" ? "\n\n✅ РАСТАЛДЫ — сілтеме жіберілді" : "\n\n❌ ҚАБЫЛДАНБАДЫ";
     const m = q.message || {};
@@ -66,6 +84,16 @@ async function handle(u, env) {
     payload[edit === "editMessageCaption" ? "caption" : "text"] = base + mark;
     await tg(env, edit, payload);
     return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: act === "ok" ? "Расталды ✅" : "Қабылданбады" });
+  }
+
+  // Админ ботты каналға қосқанда каналдың ID-ін айтады
+  if (u.my_chat_member) {
+    const c = u.my_chat_member;
+    if (String(c.from.id) === admin && c.chat.type !== "private" && c.new_chat_member.status === "administrator") {
+      return tg(env, "sendMessage", { chat_id: admin, text: "📢 «" + c.chat.title + "» каналына қосылдым.\nCHANNEL_ID: " + c.chat.id +
+        (c.new_chat_member.can_invite_users ? "" : "\n\n❗️ Маған «Жазылушыларды қосу» рұқсатын беріңіз.") });
+    }
+    return;
   }
 
   const msg = u.message;
@@ -82,12 +110,11 @@ async function handle(u, env) {
       chat_id: chatId,
       text:
         "Сәлеметсіз бе! 👋\n\n" +
-        "«Claude арқылы телефонмен видео жасау» курсы\n" +
-        "💰 Бағасы: " + price + "\n\n" +
-        "Қалай төлейсіз:\n" +
-        "1️⃣ Kaspi-ге аударыңыз: " + (env.KASPI_PHONE || "—") + (env.KASPI_NAME ? " (" + env.KASPI_NAME + ")" : "") + "\n" +
-        "2️⃣ Чектің скриншотын осы чатқа жіберіңіз 📸\n" +
-        "3️⃣ Төлем расталған соң курс сілтемесі осында келеді ✅",
+        "Бұл — «Claude арқылы телефонмен видео жасау» курсы.\n\n" +
+        "💰 Бағасы: " + price + "\n" +
+        "♾ Бір рет төлейсіз, сабақтар шексіз ашық\n" +
+        "🎁 Төлем жасаған соң AI MONEY GUIDE гайды тегін беріледі",
+      reply_markup: { inline_keyboard: [[PAY_BTN]] },
     });
   }
 
@@ -111,7 +138,7 @@ async function handle(u, env) {
     });
     return tg(env, "sendMessage", {
       chat_id: chatId,
-      text: "🧾 Чек алынды! Тексеріп жатырмыз, расталған соң курс сілтемесі осында келеді ⏳",
+      text: "🧾 Чек алынды! Тексеріп жатырмыз, расталған соң каналға кіретін сілтеме осында келеді ⏳",
     });
   }
 
@@ -124,8 +151,21 @@ async function handle(u, env) {
   }
   return tg(env, "sendMessage", {
     chat_id: chatId,
-    text: "Курсты алу үшін Kaspi-ге " + price + " аударып, чектің скриншотын осында жіберіңіз 📸\nKaspi: " +
-      (env.KASPI_PHONE || "—") + (env.KASPI_NAME ? " (" + env.KASPI_NAME + ")" : ""),
+    text: "Хабарыңызды алдық 🙏\nКурсқа қосылу үшін төмендегі батырманы басыңыз 👇",
+    reply_markup: { inline_keyboard: [[PAY_BTN]] },
+  });
+}
+
+function sendPay(env, chatId, price) {
+  if (!env.KASPI_PHONE) return tg(env, "sendMessage", { chat_id: chatId, text: "Төлем жақында ашылады 🙏" });
+  return tg(env, "sendMessage", {
+    chat_id: chatId,
+    text:
+      "Қалай төлейсіз:\n\n" +
+      "1️⃣ Kaspi-ге " + price + " аударыңыз:\n" + env.KASPI_PHONE + (env.KASPI_NAME ? " (" + env.KASPI_NAME + ")" : "") + "\n\n" +
+      "2️⃣ Чектің скриншотын осы чатқа жіберіңіз 📸\n\n" +
+      "3️⃣ Төлем расталған соң жабық каналға кіретін сілтеме осында келеді ✅\n\n" +
+      "🎁 AI MONEY GUIDE гайды каналдың ішінде, сізге тегін",
   });
 }
 
