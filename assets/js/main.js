@@ -57,7 +57,7 @@
 
   /* ---- Бонус таймері: әр келушіге бір рет жүреді ---- */
   (function () {
-    var min = +C.timerMinutes || 0, T = $$("[data-timer]"), KEY = "ck_bonus_start", start = Date.now(), iv;
+    var min = +C.timerMinutes || 0, T = $$("[data-timer]"), KEY = "ck_bonus_start2", start = Date.now(), iv;
     if (!min) return;
     try { var v = +localStorage.getItem(KEY); if (v && v <= start) start = v; else localStorage.setItem(KEY, start); } catch (e) {}
     function tick() {
