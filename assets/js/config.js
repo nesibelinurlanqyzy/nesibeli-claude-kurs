@@ -12,14 +12,16 @@ window.SITE_CONFIG = {
   // Meta Pixel ID — Несібелінің бөлек пикселі (2026-11-19). Телефон курсының пикселін ҚОЙМА.
   metaPixelId: "1442836634589299",
 
-  // Видеолар (media/ ішінде). Әзірге бос → «Видео жақында» белгісі шығады.
-  // Мысалы: w1: { src: "media/v1.mp4", poster: "media/v1.jpg" }
-  videos: {
-    w1: { src: "media/v1-reels.mp4",     poster: "media/v1-reels.jpg" },     // Reels монтажы (Downloads/AQNZpfC0….mp4)
-    w2: { src: "media/v2-target.mp4",    poster: "media/v2-target.jpg" },    // Таргет креативтері (IMG_0714)
-    w3: { src: "media/v3-karta.mp4",     poster: "media/v3-karta.jpg" },     // Карта анимациясы (IMG_0715)
-    w4: { src: "media/v4-illyustr.mp4",  poster: "media/v4-illyustr.jpg" },  // Иллюстрациялық анимация (IMG_0713)
-    w5: { src: "media/v5-trend.mp4",     poster: "media/v5-trend.jpg" },     // Тренд болып жатқан видеолар (IMG_0708)
-    w6: { src: "media/v6-animaciya.mp4", poster: "media/v6-animaciya.jpg" }  // Дайын анимациялар (телефон курсындағыдай)
-  }
+  // ЖҰМЫСТАР КАРУСЕЛІ. Жаңа видео келгенде src пен poster жолын жазыңыз.
+  // Мысалы: src: "media/v1.mp4", poster: "media/v1.jpg"
+  // Бос тұрса, карточкада «Видео жақында» белгісі шығады.
+  // Ескі видеолар media/ папкасында сақтаулы (v1-reels.mp4 … v6-animaciya.mp4).
+  works: [
+    { title: "Reels монтажы",          src: "", poster: "", cover: "clap",  bg: "#FF5900", dot: "#FF8C31" },
+    { title: "Таргет креативтері",     src: "", poster: "", cover: "can",   bg: "#FFE3C4", dot: "#FF8C31" },
+    { title: "Карта анимациясы",       src: "", poster: "", cover: "key",   bg: "#202020", dot: "#FF5900" },
+    { title: "Иллюстрациялық анимация",src: "", poster: "", cover: "star",  bg: "#FFFFFF", dot: "#FF5900" },
+    { title: "Трендтегі видеолар",     src: "", poster: "", cover: "play",  bg: "#FF8C31", dot: "#FFF5E9" },
+    { title: "Дайын анимациялар",      src: "", poster: "", cover: "vox",   bg: "#FFF5E9", dot: "#202020" }
+  ]
 };
