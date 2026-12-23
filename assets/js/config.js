@@ -21,11 +21,11 @@ window.SITE_CONFIG = {
   // Бос тұрса, карточкада «Видео жақында» белгісі шығады.
   // Ескі видеолар media/ папкасында сақтаулы (v1-reels.mp4 … v6-animaciya.mp4).
   works: [
-    { title: "Reels монтажы",          src: "", poster: "", cover: "clap",  bg: "#FF5900", dot: "#FF8C31" },
-    { title: "Таргет креативтері",     src: "", poster: "", cover: "can",   bg: "#FFE3C4", dot: "#FF8C31" },
+    { title: "Reels монтажы",          src: "media/w1-reels.mp4", poster: "media/w1-reels.jpg", cover: "clap",  bg: "#FF5900", dot: "#FF8C31" },
+    { title: "Таргет креативтері",     src: "media/w2-target.mp4", poster: "media/w2-target.jpg", cover: "can",   bg: "#FFE3C4", dot: "#FF8C31" },
     { title: "Карта анимациясы",       src: "", poster: "", cover: "key",   bg: "#202020", dot: "#FF5900" },
-    { title: "Иллюстрациялық анимация",src: "", poster: "", cover: "star",  bg: "#FFFFFF", dot: "#FF5900" },
+    { title: "Иллюстрациялық анимация",src: "media/w4-illyustr.mp4", poster: "media/w4-illyustr.jpg", cover: "star",  bg: "#FFFFFF", dot: "#FF5900" },
     { title: "Трендтегі видеолар",     src: "", poster: "", cover: "play",  bg: "#FF8C31", dot: "#FFF5E9" },
-    { title: "Дайын анимациялар",      src: "", poster: "", cover: "vox",   bg: "#FFF5E9", dot: "#202020" }
+    { title: "Дайын анимациялар",      src: "media/w6-animaciya.mp4", poster: "media/w6-animaciya.jpg", cover: "vox",   bg: "#FFF5E9", dot: "#202020" }
   ]
 };
