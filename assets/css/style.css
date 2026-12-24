@@ -496,19 +496,15 @@ dialog::backdrop{background:rgba(32,32,32,.55)}
 .bar .btn{flex:1 1 140px;padding-left:10px;padding-right:10px}
 @media(max-width:350px){.bar .btn{font-size:15px}}
 
-/* таймер батырманың ішінде және «орнына» жазуының жанында */
+/* таймер «орнына» жазуының жанында */
 [data-timer][hidden]{display:none!important}
-.btn__t{display:inline-block;margin-left:10px;vertical-align:middle}
-.btn__t b{display:inline-block;background:#fff;color:#FF5900;border-radius:9px;padding:4px 7px;font-size:.95em;font-weight:900;line-height:1;letter-spacing:-.02em;font-feature-settings:"tnum";min-width:3.500em;text-align:center}
-.btn--k .btn__t b{background:var(--or);color:#fff}
 .old__t{display:block;margin-top:10px;font-size:18px}
 .old__t b{display:inline-block;background:#fff;color:#FF5900;border-radius:9px;padding:4px 9px;margin-left:4px;font-weight:900;font-feature-settings:"tnum"}
-.bar .btn{white-space:nowrap}.bar .btn__t{margin-left:7px}
+.bar .btn{white-space:nowrap}
 @media(max-width:350px){.bar .bar__o,.bar .bar__t{font-size:13px}.bar .bar__p{font-size:19px}.bar .btn{font-size:13px;padding-left:6px;padding-right:6px}.btn--xl{font-size:18px;padding-left:12px;padding-right:12px}}
-#buyEnd{display:block;width:fit-content;margin-inline:auto;text-align:center;white-space:nowrap}
-#buyEnd .btn__t{display:block;margin:8px 0 0}
+#buyEnd{white-space:nowrap}
 @media(max-width:350px){#buyEnd{font-size:17px}.foot a{padding-left:12px;padding-right:12px;font-size:15px}}
 .bar .btn{flex:1 1 0;min-width:0}
 #buyMain{white-space:nowrap}
-@media(max-width:385px){.bar .btn{font-size:14px;padding-left:6px;padding-right:6px}.bar .bar__p{font-size:20px}.bar{column-gap:10px}#buyMain{font-size:18px;padding-left:12px;padding-right:12px}}
-@media(max-width:350px){.bar .btn{font-size:12.5px}.bar .bar__p{font-size:18px}.bar .btn__t{margin-left:5px}.bar .btn__t b{padding:4px 5px}#buyMain{font-size:17px}}
+@media(max-width:385px){.bar .btn{font-size:16px;padding-left:6px;padding-right:6px}.bar .bar__p{font-size:20px}.bar{column-gap:10px}#buyMain{font-size:18px;padding-left:12px;padding-right:12px}}
+@media(max-width:350px){.bar .btn{font-size:15px}.bar .bar__p{font-size:18px}#buyMain{font-size:17px}}
